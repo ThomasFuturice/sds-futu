@@ -10,6 +10,9 @@ Always read first:
 Read on-demand:
 - `components.md` — read BEFORE using any design-system component
 - `icon-discovery.md` — read BEFORE using any icons
+- `buttons.md` — read before using buttons, links or actions
+- `forms.md` — read before building forms, fields or validation
+- `layout.md` — read when structuring a page with `Section`, `Flex` and `Grid`
 - `styles.md` — read when building page layouts or applying custom spacing
 - `page.md` — read when building a full page
 
@@ -22,7 +25,10 @@ These files live alongside `Guidelines.md` in the `/guidelines/` directory and m
 | File | Focus |
 |---|---|
 | `components.md` | Component imports, props/API surfaces, variants, composition patterns, and usage examples |
-| `icon-discovery.md` | Icon naming convention, import path, available sizes, and how to search for icons |
+| `icon-discovery.md` | Icon naming convention, import path, sizes, and how to find and verify icons |
+| `buttons.md` | Buttons, icon buttons, button groups, links and actions |
+| `forms.md` | Forms, fields, `Form` vs `FormBox`, and validation patterns |
+| `layout.md` | Page structure, responsive layout, `Section`, `Flex` and `Grid` |
 | `tokens.md` | Design tokens, color/typography/shadow/border tokens, theming, and CSS custom properties |
 | `styles.md` | Spacing scales, layout primitives, responsive patterns, and CSS methodology |
 | `page.md` | How to compose a full page, with an example |
@@ -53,12 +59,6 @@ This project ships with Tailwind, lucide-react, shadcn/Radix, MUI, emotion and o
 If something isn't in `sds-futu` (e.g. Calendar, Date Picker, AI Chat), compose it from SDS primitives and tokens, and add a code comment `// SDS gap: <what was missing>`.
 
 ### Before using an icon
-1. Check `icon-discovery.md` for the naming convention and search methodology.
+1. Read `icon-discovery.md` for the naming convention and search method.
 2. Do NOT guess icon names — verify the icon exists in `node_modules/sds-futu/dist/lib/ui/icons/` first.
-3. If an icon does not exist, pick a semantically similar verified icon.
-
-## Verifying icons
-
-IMPORTANT: Consult `icon-discovery.md` for how to search for icons and verify they exist. Do NOT guess icon names.
-
----
+3. If an icon does not exist, pick a semantically similar verified icon and add `// SDS gap: <what was missing>`.
