@@ -678,9 +678,11 @@ Section for page heroes. Accepts all `SectionProps` plus `flexProps` (FlexProps)
 ### Compositions contain demo content
 `Header`, `Footer` and the specialised cards ship with demo data. Check their props before use. If a composition can't show what the design needs, compose it from primitives and add `// SDS gap: <what>`.
 
-### `Header` / `HeaderAuth`
+### `Header` / `HeaderAuth` / `LoginHeader`
 
 Page header wrapper. `Header` reads auth state: the app must be wrapped in `<AllProviders>` (see `setup.md`) or it throws. `HeaderAuth` includes a pre-built authenticated avatar/menu pattern.
+
+`LoginHeader` is the minimal login-page header with a centered Figma mark. It does not read auth state and does not require a provider.
 
 ### `Footer` / `SocialButtons`
 
