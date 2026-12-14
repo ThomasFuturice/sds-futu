@@ -15,9 +15,12 @@ import type { ReactNode } from "react";
 /*
  * Mirrors the Figma "Footer" component (SDS - Futu, node 321:11357):
  * - white background with a top border (Section variant "stroke")
- * - padding 32 top / 160 bottom
  * - "Title" slot: Logo + Social Buttons  → `logo` + `social` props
  * - "Slot" slot: three Text Link Lists   → `columns` prop
+ * Platform=Desktop: padding 32 top / 160 bottom; Title stacked (gap 24) beside the "Slot",
+ *                   which fills the remaining width with the link lists filling it equally.
+ * Platform=Mobile:  padding 32 all round; Title is one row (logo left, social right),
+ *                   then the link lists stacked (gap 24, tight density), 64 apart.
  */
 
 export type FooterLink = { label: string; href: string };
@@ -81,39 +84,67 @@ export function Footer({
   columns = defaultFooterColumns,
   ...props
 }: FooterProps) {
-  const { isTabletDown } = useMediaQuery();
+  const { isMobile, isTabletDown } = useMediaQuery();
   const listDensity = isTabletDown ? "tight" : "default";
+  const logoNode = logo ?? <Logo className="footer-logo" />;
+  const socialNode = social === undefined ? <SocialButtons /> : social;
+  const lists = columns.map((column) => (
+    <TextLinkList
+      key={column.title}
+      density={listDensity}
+      title={<TextStrong>{column.title}</TextStrong>}
+    >
+      {column.links.map((link) => (
+        <TextListItem key={link.label}>
+          <TextLink href={link.href}>{link.label}</TextLink>
+        </TextListItem>
+      ))}
+    </TextLinkList>
+  ));
+
   return (
     <Section
       elementType="footer"
       variant={variant}
       paddingTop="800"
-      paddingBottom="4000"
+      paddingBottom={isMobile ? "800" : "4000"}
       style={{ marginTop: "auto" }}
       className={className}
       {...props}
     >
-      <Flex wrap type="quarter" gap="400" container>
-        <FlexItem size="minor">
-          <Flex direction="column" gap="600" alignSecondary="start">
-            <FlexItem>{logo ?? <Logo className="footer-logo" />}</FlexItem>
-            {social === undefined ? <SocialButtons /> : social}
-          </Flex>
-        </FlexItem>
-        {columns.map((column) => (
-          <TextLinkList
-            key={column.title}
-            density={listDensity}
-            title={<TextStrong>{column.title}</TextStrong>}
+      {isMobile ? (
+        // Platform=Mobile
+        <Flex direction="column" gap="1600" alignSecondary="stretch" container>
+          <Flex
+            direction="row"
+            alignPrimary="space-between"
+            alignSecondary="center"
+            gap="400"
           >
-            {column.links.map((link) => (
-              <TextListItem key={link.label}>
-                <TextLink href={link.href}>{link.label}</TextLink>
-              </TextListItem>
-            ))}
-          </TextLinkList>
-        ))}
-      </Flex>
+            {logoNode}
+            {socialNode}
+          </Flex>
+          <Flex direction="column" gap="600" alignSecondary="stretch">
+            {lists}
+          </Flex>
+        </Flex>
+      ) : (
+        // Platform=Desktop
+        <Flex wrap type="quarter" gap="400" container>
+          <FlexItem size="minor">
+            <Flex direction="column" gap="600" alignSecondary="start">
+              <FlexItem>{logoNode}</FlexItem>
+              {socialNode}
+            </Flex>
+          </FlexItem>
+          {/* "Slot" fills the remaining width; each Text Link List fills it equally */}
+          <FlexItem size="fill">
+            <Flex alignPrimary="stretch" gap="400">
+              {lists}
+            </Flex>
+          </FlexItem>
+        </Flex>
+      )}
     </Section>
   );
 }
