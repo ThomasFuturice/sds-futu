@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { useAuth } from "data";
 import { useMediaQuery } from "hooks";
-import { IconChevronDown, IconMenu, IconX } from "icons";
+import { IconChevronDown, IconFigma, IconMenu, IconX } from "icons";
 import { Flex, FlexItem, Section, type SectionProps } from "layout";
 import {
   Avatar,
@@ -184,10 +184,28 @@ export function HeaderAuth() {
 }
 
 export type HeaderProps = Omit<SectionProps, "variant" | "padding" | "src">;
+
+export type LoginHeaderProps = HeaderProps;
+export function LoginHeader({ className, ...props }: LoginHeaderProps) {
+  return (
+    <Section
+      className={clsx("login-header", className)}
+      elementType="header"
+      variant="stroke"
+      padding="800"
+      {...props}
+    >
+      <Flex alignPrimary="center" alignSecondary="center">
+        <IconFigma size="40" />
+      </Flex>
+    </Section>
+  );
+}
+
 export function Header({ className, ...props }: HeaderProps) {
   return (
     <Section
-      className="header"
+      className={clsx("header", className)}
       elementType="header"
       variant="stroke"
       padding={"800"}

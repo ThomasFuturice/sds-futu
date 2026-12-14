@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Header, HeaderAuth } from "compositions";
+import { Header, HeaderAuth, LoginHeader } from "compositions";
 import { AllProviders } from "data";
 
 const meta: Meta<typeof Header> = {
@@ -19,4 +19,9 @@ export const StoryHeader: StoryObj<typeof Header> = {
 export const StoryHeaderAuth: StoryObj<typeof HeaderAuth> = {
   name: "Header Auth",
   render: () => <HeaderAuth />,
+};
+
+export const StoryLoginHeader: StoryObj<typeof LoginHeader> = {
+  name: "Login Header",
+  render: (args) => <LoginHeader {...args} />,
 };

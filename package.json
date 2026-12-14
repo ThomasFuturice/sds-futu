@@ -1,6 +1,6 @@
 {
   "name": "sds-futu",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Futurice fork of Figma's Simple Design System, packaged for Figma Make kits",
   "license": "MIT",
   "repository": {
